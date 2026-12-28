@@ -27,9 +27,18 @@ singletons:
     fields:
       - { name: name, label: Název webu, widget: string }
       - { name: address, label: Adresa, widget: string, required: false, hint: "Zobrazí se v kontaktech a v patičce. Prázdné pole se nezobrazí." }
-      - { name: phone, label: Telefon, widget: string, required: false }
+      - name: phones
+        label: Telefony
+        widget: list
+        required: false
+        hint: "Pořadí v seznamu je pořadí na webu."
+        fields:
+          - { name: label, label: "Popisek (např. Mobil, Pevná linka)", widget: string, required: false }
+          - { name: number, label: Číslo, widget: string }
       - { name: email, label: E-mail, widget: string, required: false }
       - { name: operator, label: Provozovatel (jméno nebo firma a IČO), widget: string, required: false }
+      - { name: map_title, label: "Mapa: nadpis", widget: string, required: false }
+      - { name: map_embed_url, label: "Mapa: odkaz na mapu Google", widget: string, required: false, hint: "Odkaz na vlastní mapu z Map Google (Moje mapy) nebo celý kód pro vložení (iframe). Mapa se zobrazí v patičce, až návštěvník povolí cookies. Prázdné = bez mapy a bez cookie lišty." }
       - { name: rating_value, label: Hodnocení hostů na e-chalupy.cz (číslo z 5), widget: number, value_type: float, min: 0, max: 5 }
       - { name: rating_count, label: Počet hodnocení, widget: number, value_type: int, min: 0 }
       - { name: rating_url, label: Odkaz na hodnocení (e-chalupy.cz), widget: string }

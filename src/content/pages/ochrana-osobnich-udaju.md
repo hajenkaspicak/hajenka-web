@@ -21,6 +21,7 @@ Když odešlete poptávku, zpracujeme jméno, e-mail, telefon (pokud ho vyplnít
 - **Web3Forms** doručuje obsah formuláře na náš e-mail.
 - **hCaptcha** ověřuje, že formulář neodesílá robot.
 - **Cloudflare** zajišťuje provoz webu.
+- **Google** zobrazuje mapu v patičce, ale jen pokud k tomu dáte souhlas (viz [Cookies](/cookies/)).
 
 ## Vaše práva
 

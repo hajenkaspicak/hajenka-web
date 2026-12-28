@@ -17,8 +17,8 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.6",
     "@astrojs/sitemap": "^3.7.4",
-    "@fontsource-variable/figtree": "^5.3.0",
-    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/source-sans-3": "^6.0.1",
+    "@fontsource-variable/source-serif-4": "^6.0.2",
     "@sveltia/cms": "^0.262.0",
     "astro": "^7.4.7"
   },

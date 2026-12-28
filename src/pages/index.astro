@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Rating from '../components/Rating.astro';
-import { getPage, getObjects, site } from '../lib/content';
+import { getPage, getObjects, site, phones, tel } from '../lib/content';
 import { typo } from '../lib/typo';
 
 const { data: home, Content: Intro } = await getPage('home');
@@ -134,10 +134,10 @@ const full = await Promise.all(home.gallery.map((g) => (remote(g.image) ? { src:
         {home.contact_intro && <p>{typo(home.contact_intro)}</p>}
         <ul class="facts plain">
           {site.address && <li><span>Adresa</span><span>{site.address}</span></li>}
-          {site.phone && <li><span>Telefon</span><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+          {phones.map((p) => <li><span>{p.label}</span><a href={tel(p.number)}>{p.number}</a></li>)}
           {site.email && <li><span>E-mail</span><a href={`mailto:${site.email}`}>{site.email}</a></li>}
         </ul>
-        {!site.address && !site.phone && !site.email && !indexable && <p class="notice">Adresu, telefon a e-mail doplňte v administraci (Nastavení webu).</p>}
+        {!site.address && !phones.length && !site.email && !indexable && <p class="notice">Adresu, telefon a e-mail doplňte v administraci (Nastavení webu).</p>}
       </div>
       <div><EnquiryForm objects={objects} /></div>
     </div>

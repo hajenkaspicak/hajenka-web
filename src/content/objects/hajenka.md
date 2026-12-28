@@ -10,6 +10,7 @@ features:
   - Venkovní krb
   - Společenská místnost
   - Nekuřácký dům
+  - Jen snídaně
 prices:
   - item: Cena za osobu a noc
     price: 500 Kč
@@ -23,5 +24,7 @@ Penzion Hájenka Špičák se nachází na okraji malé vesničky Špičák. Le�
 Dům nabízí tři pokoje pro maximálně deset hostů, oplocený pozemek a venkovní krb zaručí klid a pohodu. 
 
 Parkování v létě přímo u penzionu. V zimě je zajištěna doprava sněžným skútrem od parkoviště ze Špičáckého sedla (cca 750 m). Autobusová zastávka Špičácké sedlo (cca 750 m).
+
+Stravování: v Hájence podáváme jen snídaně a vařit si na pokoji není možné. Obědy a večeře nabízí přilehlý hotel Karl na Špičáckém sedle a další restaurace v okolí.
 
 Mazlíčci jsou u nás vítáni.
