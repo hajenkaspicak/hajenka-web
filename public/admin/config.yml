@@ -149,4 +149,12 @@ collections:
       - { name: price_note, label: Poznámka pod ceníkem, widget: string, required: false }
       - { name: photo, label: Fotografie, widget: image, choose_url: false }
       - { name: photo_alt, label: Popis fotografie, widget: string, required: false }
+      - name: photos
+        label: Fotky interiéru a detailů
+        widget: list
+        required: false
+        hint: "Zobrazí se jako pás malých náhledů pod hlavní fotkou. Po kliknutí se zvětší. Fotky Šumavy patří do Fotogalerie na Úvodní stránce."
+        fields:
+          - { name: image, label: Fotografie, widget: image, choose_url: false }
+          - { name: alt, label: Popis fotografie, widget: string, required: false }
       - { name: body, label: Popis, widget: markdown }

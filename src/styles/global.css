@@ -133,13 +133,14 @@ form.enquiry { display: grid; gap: 1rem; max-width: 36rem; }
 .lead { margin-bottom: 2.5rem; }
 .lead p { font-size: var(--step-1); }
 .object { display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: 1fr; align-items: start; padding-block: 2rem; border-top: 1px solid var(--line); }
-.object img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--paper-2); }
+.object .main-photo { display: block; border-radius: var(--radius); overflow: hidden; }
+.object .main-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper-2); }
 .object h3 { font-size: var(--step-3); font-weight: var(--head-weight); margin-bottom: 0.2em; }
 .object .tagline { font-family: var(--font-head); font-size: var(--step-1); color: var(--moss); }
 @media (min-width: 60rem) {
   .object { grid-template-columns: 1fr 1fr; }
-  .object.flip img { order: 2; }
-  .object img { position: sticky; top: 5rem; }
+  .object.flip .media { order: 2; }
+  .object .media { position: sticky; top: 5rem; }
 }
 table.prices caption { text-align: left; font-family: var(--font-head); font-size: var(--step-1); color: var(--spruce); font-weight: var(--head-weight); padding-bottom: 0.3rem; }
 table.prices { margin-bottom: 0.6rem; }
@@ -167,8 +168,8 @@ table.prices td { text-align: right; font-weight: 600; white-space: nowrap; }
 .trips p { margin-bottom: 0.4em; }
 
 .reviews { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
-.reviews li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
-.reviews blockquote { margin: 0; font-family: var(--font-head); font-size: var(--step-1); line-height: 1.4; }
+.reviews li { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+.reviews blockquote { margin: 0; overflow-wrap: anywhere; font-family: var(--font-head); font-size: var(--step-1); line-height: 1.4; }
 .reviews .who { margin: 0.6rem 0 0; font-size: var(--step--1); color: #4a4740; }
 #reference .badge { margin-bottom: 1rem; }
 
@@ -184,3 +185,18 @@ table.prices td { text-align: right; font-weight: 600; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .facts li > :first-child { hyphens: manual; -webkit-hyphens: manual; white-space: nowrap; }
 .facts li > :last-child { text-align: right; }
+
+/* Pás náhledů pod hlavní fotkou ubytování */
+.thumbs { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem; align-items: center; gap: 0.25rem; margin-top: 0.75rem; }
+.thumbs.static { grid-template-columns: minmax(0, 1fr); }
+.thumbs.static .thumbs-btn { display: none; }
+.thumbs-track { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.thumbs-track::-webkit-scrollbar { display: none; }
+.thumbs-track li { flex: 0 0 calc((100% - 1.2rem) / 3); scroll-snap-align: start; }
+.thumbs-track a { display: block; border-radius: var(--radius); overflow: hidden; }
+.thumbs-track img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper-2); transition: transform 0.3s ease; }
+.thumbs-track a:hover img { transform: scale(1.04); }
+.thumbs-btn { background: none; border: 0; color: var(--coal); font-size: 2.4rem; line-height: 1; height: 3rem; cursor: pointer; border-radius: var(--radius); }
+.thumbs-btn:hover:not(:disabled) { color: var(--ember); }
+.thumbs-btn:disabled { opacity: 0.25; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .thumbs-track img, .gallery img { transition: none; } }

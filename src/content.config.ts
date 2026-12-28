@@ -20,6 +20,8 @@ const objects = defineCollection({
       price_note: z.string().optional(),
       photo: image(),
       photo_alt: z.string().default(''),
+      // Fotky interiéru a detailů: pás náhledů pod hlavní fotkou
+      photos: z.array(z.object({ image: image(), alt: z.string().default('') })).default([]),
     }),
 });
 

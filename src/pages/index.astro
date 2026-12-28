@@ -13,7 +13,10 @@ const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
 const remote = (src: unknown): src is string => typeof src === 'string';
 const og = !home.hero_image ? undefined : remote(home.hero_image) ? { src: home.hero_image } : await getImage({ src: home.hero_image, width: 1200, format: 'jpeg' });
 // Plné rozlišení pro zvětšení v galerii
-const full = await Promise.all(home.gallery.map((g) => (remote(g.image) ? { src: g.image } : getImage({ src: g.image, width: 1800, format: 'webp' }))));
+const big = (src: any) => (remote(src) ? { src } : getImage({ src, width: 1800, format: 'webp' }));
+const full = await Promise.all(home.gallery.map((g) => big(g.image)));
+// Ubytování: hlavní fotka a fotky interiéru ve velkém rozlišení pro zvětšení
+const objFull = await Promise.all(objects.map(async (o) => ({ main: await big(o.data.photo), photos: await Promise.all(o.data.photos.map((p) => big(p.image))) })));
 ---
 <Base title={home.title} description={home.description} home ogImage={og?.src}>
   <section class="hero" aria-labelledby="hero-title">
@@ -36,9 +39,30 @@ const full = await Promise.all(home.gallery.map((g) => (remote(g.image) ? { src:
       <div class="lead prose"><Intro /></div>
       {objects.map((o, i) => (
         <article class={`object${i % 2 ? ' flip' : ''}`} id={o.slug} aria-labelledby={`${o.slug}-title`}>
-          {remote(o.data.photo)
-            ? <img src={o.data.photo} alt={o.data.photo_alt} loading="lazy" decoding="async" />
-            : <Image src={o.data.photo} alt={o.data.photo_alt} widths={[600, 900, 1300]} sizes="(min-width: 60rem) 34rem, 100vw" />}
+          <div class="media">
+            <a class="main-photo" href={objFull[i].main.src} data-lightbox={o.slug} aria-label={`Zvětšit fotografii: ${o.data.title}`}>
+              {remote(o.data.photo)
+                ? <img src={o.data.photo} alt={o.data.photo_alt} loading="lazy" decoding="async" />
+                : <Image src={o.data.photo} alt={o.data.photo_alt} widths={[600, 900, 1300]} sizes="(min-width: 60rem) 34rem, 100vw" />}
+            </a>
+            {o.data.photos.length > 0 && (
+              <div class="thumbs" data-thumbs>
+                <button type="button" class="thumbs-btn prev" aria-label="Předchozí fotky">‹</button>
+                <ul class="thumbs-track">
+                  {o.data.photos.map((p, n) => (
+                    <li>
+                      <a href={objFull[i].photos[n].src} data-lightbox={o.slug} aria-label={`Zvětšit fotografii ${n + 1}${p.alt ? `: ${p.alt}` : ''}`}>
+                        {remote(p.image)
+                          ? <img src={p.image} alt={p.alt} loading="lazy" decoding="async" />
+                          : <Image src={p.image} alt={p.alt} widths={[240, 400]} sizes="(min-width: 60rem) 11rem, 30vw" />}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" class="thumbs-btn next" aria-label="Další fotky">›</button>
+              </div>
+            )}
+          </div>
           <div class="text">
             <h3 id={`${o.slug}-title`}>{o.data.title}</h3>
             <p class="tagline">{typo(o.data.tagline)}</p>
@@ -71,7 +95,7 @@ const full = await Promise.all(home.gallery.map((g) => (remote(g.image) ? { src:
         <ul class="gallery">
           {home.gallery.map((g, i) => (
             <li>
-              <a href={full[i].src} data-lightbox aria-label={`Zvětšit fotografii ${i + 1}${g.alt ? `: ${g.alt}` : ''}`}>
+              <a href={full[i].src} data-lightbox="galerie" aria-label={`Zvětšit fotografii ${i + 1}${g.alt ? `: ${g.alt}` : ''}`}>
                 {remote(g.image)
                   ? <img src={g.image} alt={g.alt} loading="lazy" decoding="async" />
                   : <Image src={g.image} alt={g.alt} widths={[400, 700]} sizes="(min-width: 60rem) 22rem, 50vw" />}
@@ -80,14 +104,15 @@ const full = await Promise.all(home.gallery.map((g) => (remote(g.image) ? { src:
           ))}
         </ul>
       </div>
-      <dialog class="lightbox" aria-label="Fotografie">
-        <img alt="" />
-        <form method="dialog"><button class="close" aria-label="Zavřít">×</button></form>
-        <button class="prev" type="button" aria-label="Předchozí">‹</button>
-        <button class="next" type="button" aria-label="Další">›</button>
-      </dialog>
     </section>
   )}
+
+  <dialog class="lightbox" aria-label="Fotografie">
+    <img alt="" />
+    <form method="dialog"><button class="close" aria-label="Zavřít">×</button></form>
+    <button class="prev" type="button" aria-label="Předchozí">‹</button>
+    <button class="next" type="button" aria-label="Další">›</button>
+  </dialog>
 
   {home.trips.length > 0 && (
     <section class="section" id="vylety" aria-labelledby="vylety-title">
@@ -153,21 +178,47 @@ const full = await Promise.all(home.gallery.map((g) => (remote(g.image) ? { src:
     }),
   );
 
-  // Jednoduché zvětšení fotografií v galerii
+  // Zvětšení fotografií. Listuje se jen v rámci skupiny (galerie, nebo fotky jednoho ubytování).
   const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')];
-  if (dlg && links.length) {
+  if (dlg) {
     const img = dlg.querySelector('img')!;
+    let group: HTMLAnchorElement[] = [];
     let i = 0;
     const show = (n: number) => {
-      i = (n + links.length) % links.length;
-      img.src = links[i].href;
-      img.alt = links[i].querySelector('img')?.alt ?? '';
+      i = (n + group.length) % group.length;
+      img.src = group[i].href;
+      img.alt = group[i].querySelector('img')?.alt ?? '';
+      dlg.querySelectorAll<HTMLElement>('.prev, .next').forEach((b) => (b.hidden = group.length < 2));
     };
-    links.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); show(n); dlg.showModal(); }));
+    document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        group = [...document.querySelectorAll<HTMLAnchorElement>(`a[data-lightbox="${a.dataset.lightbox}"]`)];
+        show(group.indexOf(a));
+        dlg.showModal();
+      }),
+    );
     dlg.querySelector('.prev')!.addEventListener('click', () => show(i - 1));
     dlg.querySelector('.next')!.addEventListener('click', () => show(i + 1));
     dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   }
+
+  // Pás náhledů pod hlavní fotkou ubytování: šipky posouvají o jednu stránku
+  document.querySelectorAll<HTMLElement>('[data-thumbs]').forEach((box) => {
+    const track = box.querySelector<HTMLElement>('.thumbs-track')!;
+    const prev = box.querySelector<HTMLButtonElement>('.prev')!;
+    const next = box.querySelector<HTMLButtonElement>('.next')!;
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+      box.classList.toggle('static', max <= 0);
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
 </script>
