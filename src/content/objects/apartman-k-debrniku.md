@@ -22,4 +22,4 @@ photo_alt: Zástupný obrázek, fotografii apartmánu doplníme
 
 Apartmán K Debrníku je v prvním patře apartmánového domu v Železné Rudě. Je u řeky, u lesa a zároveň jen 3 minuty pěšky od centra.
 
-Je určený pro až pět hostů a má jednu ložnici. K dispozici je vybavená kuchyně s lednicí a pračka, takže si můžete vařit sami. Mazlíčci jsou vítáni.
+Je určený pro až pět hostů a má jednu ložnici. K dispozici je vybavená kuchyně s lednicí a pračka, takže si můžete vařit sami nebo využít restaurace v okolí. Mazlíčci jsou vítáni.
