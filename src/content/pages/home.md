@@ -1,7 +1,7 @@
 ---
-title: Hájenka Špičák – Šumava zblízka
-description: Hájenka Špičák se krývá na kraji lesa u úpatí kopce Pancíř a Apartmán K Debrníku v Železné Rudě. Ubytování pro rodiny i se psem, sjezdovka asi 80 m od Hájenky.
-hero_title: Šumava – čistá příroda a relax
+title: Hájenka Špičák – skvělá dovolená na Šumavě
+description: Hájenka Špičák se ukrývá na kraji lesa u úpatí kopce Pancíř a Apartmán K Debrníku v Železné Rudě. Dovolená pro rodiny i se psem uprostřed šumavské přírody.
+hero_title: Rodinná dovolená na Šumavě
 hero_lead: Ubytování ve Špičáku a v Železné Rudě
 hero_image: ../../assets/uploads/IMG_7613_hero.jpg
 hero_alt: Letecký snímek Hájenky na kraji lesa na svahu hory Pancíř na Šumavě
