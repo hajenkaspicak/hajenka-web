@@ -64,12 +64,15 @@ reviews:
     date: 16. 11. 2018, ubytováni - zima 2018
     text: |-
       + Úžasní majitelé, rodinná pohoda skvělé místo a hlavně klid.
-
       - Že se vždy musíme vrátit domů.
   - name: Zdenek a Iva v páru
     stay: Hájenka Špičák
     date: 21. 9. 2018, ubytováni - podzim 2018
     text: Naprosty klid. Uzasni majitele, skvela kuchyne. Vsem doporucujeme. Bylo o nas pecovano jako v bavlnce.
+  - name: Zuzana
+    stay: Hájenka Špičák (Google recenze)
+    date: srpen 2026
+    text: Jestli hledáte místo,kde uslyšíte pouze les a přírodu,v noci absolutní klid,tak tohle je to pravé. Neuvěřitelně pozitivní majitelé,pro které není nic problém a na všem se lze domluvit. Dokonce jsme si v průběhu pobytu prodloužili ubytování o jednu noc. Také to problém nebyl. Určitě jsme tady nebyli naposledy. Děkuji majitelům za krásný pobyt.
 contact_title: Poptávka a kontakt
 contact_intro: Napište nám termín a počet osob. Odpovíme e-mailem s konkrétní cenou. Nebo nám zavolejte.
 ---
