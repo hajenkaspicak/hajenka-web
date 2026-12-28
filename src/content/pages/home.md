@@ -55,6 +55,19 @@ trips:
     link: ''
 reviews_title: Co o nás píší hosté
 reviews:
+  - name: Martin Kocour (Google recenze)
+    stay: Hájenka Špičák
+    date: listopad 2026
+    text: |-
+      Naprosto skvěle ubytování. Les a klid. Majitelé velmi příjemní.
+
+      https://share.google/WQ2SS4BuhB1HS0oz8
+  - name: Zuzana (Google recenze)
+    stay: Hájenka Špičák
+    date: srpen 2026
+    text: |-
+      Jestli hledáte místo,kde uslyšíte pouze les a přírodu,v noci absolutní klid,tak tohle je to pravé. Neuvěřitelně pozitivní majitelé,pro které není nic problém a na všem se lze domluvit. Dokonce jsme si v průběhu pobytu prodloužili ubytování o jednu noc. Také to problém nebyl. Určitě jsme tady nebyli naposledy. Děkuji majitelům za krásný pobyt.
+      https://share.google/cCP5s05vgITaobeId
   - name: Radunka s rodinou
     stay: Hájenka Špičák
     date: 21. 3. 2022, ubytováni - zima 2022
@@ -69,19 +82,6 @@ reviews:
     stay: Hájenka Špičák
     date: 21. 9. 2018, ubytováni - podzim 2018
     text: Naprosty klid. Uzasni majitele, skvela kuchyne. Vsem doporucujeme. Bylo o nas pecovano jako v bavlnce.
-  - name: Zuzana (Google recenze)
-    stay: Hájenka Špičák
-    date: srpen 2026
-    text: |-
-      Jestli hledáte místo,kde uslyšíte pouze les a přírodu,v noci absolutní klid,tak tohle je to pravé. Neuvěřitelně pozitivní majitelé,pro které není nic problém a na všem se lze domluvit. Dokonce jsme si v průběhu pobytu prodloužili ubytování o jednu noc. Také to problém nebyl. Určitě jsme tady nebyli naposledy. Děkuji majitelům za krásný pobyt.
-      https://share.google/cCP5s05vgITaobeId
-  - name: Martin Kocour (Google recenze)
-    stay: Hájenka Špičák
-    date: listopad 2026
-    text: |-
-      Naprosto skvěle ubytování. Les a klid. Majitelé velmi příjemní.
-
-      https://share.google/WQ2SS4BuhB1HS0oz8
 contact_title: Poptávka a kontakt
 contact_intro: Napište nám termín a počet osob. Odpovíme e-mailem s konkrétní cenou. Nebo nám zavolejte.
 ---
