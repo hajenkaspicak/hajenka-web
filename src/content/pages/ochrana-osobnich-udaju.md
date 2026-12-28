@@ -2,11 +2,12 @@
 title: Ochrana osobních údajů
 description: Jak zpracováváme osobní údaje z poptávkového formuláře.
 ---
+
 **Koncept k doplnění a právní kontrole.** Místa označená [doplnit] je třeba vyplnit.
 
 ## Správce údajů
 
-[doplnit: jméno nebo firma, IČO, adresa, e-mail]
+Petr Ješátko, IČO: 69951586, sídlo: Špičák 111, 240 04 Železná Ruda, email: [hajenkaspicak@seznam.cz](mailto:hajenkaspicak@seznam.cz)
 
 ## Jaké údaje zpracováváme a proč
 
@@ -14,7 +15,7 @@ Když odešlete poptávku, zpracujeme jméno, e-mail, telefon (pokud ho vyplnít
 
 ## Jak dlouho údaje uchováváme
 
-[doplnit: např. po dobu jednání o pobytu a poté nejdéle 1 rok, pokud pobyt neproběhne]
+Po dobu jednání o pobytu a poté nejdéle 1 rok, pokud se pobyt nerealizuje.
 
 ## Kdo s údaji pracuje
 
