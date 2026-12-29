@@ -5,15 +5,19 @@ order: 1
 capacity: až 10 osob
 beds: '3 pokoje: 2× čtyřlůžkový, 1× dvoulůžkový'
 features:
-  - mazlíčci vítáni
-  - oplocený pozemek
   - venkovní krb
   - společenská místnost
-  - nekuřácký dům
+  - oplocený pozemek
   - snídaně (po dohodě)
+  - TV
+  - wifi
+  - nekuřácký dům
+  - mazlíčci vítáni
 prices:
   - item: Cena za osobu a noc
     price: 500 Kč
+  - item: Cena za domácího mazlíčka (pes, kočka)
+    price: 100 Kč
 price_note: Sezónní cena v období 25. prosince až 2. ledna je cena 600 Kč/osobu/noc.
 photo: ../../assets/uploads/hajenka.jpg
 photo_alt: Penzion Hájenka Špičák
