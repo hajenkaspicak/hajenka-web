@@ -1,10 +1,11 @@
 ---
 title: Hájenka Špičák
-tagline: Ubytování na svahu hory Pancíř u lesa, stranou od rušných turistických cest
+tagline: Ubytování na svahu hory Pancíř, stranou od rušných turistických cest
 order: 1
 capacity: až 10 osob
 beds: '3 pokoje: 2× čtyřlůžkový, 1× dvoulůžkový'
 features:
+  - u lesa
   - venkovní krb
   - společenská místnost
   - oplocený pozemek
