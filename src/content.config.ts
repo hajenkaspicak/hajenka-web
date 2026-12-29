@@ -13,6 +13,7 @@ const objects = defineCollection({
       title: z.string(),
       tagline: z.string(),
       order: z.number().default(1),
+      address: z.string().optional(),
       capacity: z.string(),
       beds: z.string().optional(),
       features: z.array(z.string()).default([]),

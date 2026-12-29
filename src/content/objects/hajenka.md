@@ -2,6 +2,7 @@
 title: Hájenka Špičák
 tagline: Ubytování na svahu hory Pancíř, stranou od rušných turistických cest
 order: 1
+address: Špičák 111, 340 04 Železná Ruda
 capacity: až 10 osob
 beds: '3 pokoje: 2× čtyřlůžkový, 1× dvoulůžkový'
 features:

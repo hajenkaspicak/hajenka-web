@@ -17,8 +17,54 @@ const big = (src: any) => (remote(src) ? { src } : getImage({ src, width: 1800, 
 const full = await Promise.all(home.gallery.map((g) => big(g.image)));
 // Ubytování: hlavní fotka a fotky interiéru ve velkém rozlišení pro zvětšení
 const objFull = await Promise.all(objects.map(async (o) => ({ main: await big(o.data.photo), photos: await Promise.all(o.data.photos.map((p) => big(p.image))) })));
+
+// Strukturovaná data pro vyhledávače (schema.org, JSON-LD). Skládají se z obsahu v administraci.
+const abs = (u: string) => new URL(u, Astro.site).href;
+const plain = (t: string) => t.replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
+// „Ke Hřišti 35, 340 04 Železná Ruda“ → ulice, PSČ, obec
+const postal = (a: string) => {
+  const m = plain(a).match(/^(.*?),\s*(\d{3}\s?\d{2})\s+(.+)$/);
+  return m
+    ? { '@type': 'PostalAddress', streetAddress: m[1], postalCode: m[2], addressLocality: m[3], addressCountry: 'CZ' }
+    : { '@type': 'PostalAddress', postalCode: '340 04', addressLocality: 'Železná Ruda', addressCountry: 'CZ' };
+};
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': abs('/#web'),
+      url: abs('/'),
+      name: site.name,
+      inLanguage: 'cs',
+    },
+    ...objects.map((o, i) => {
+      const d = o.data;
+      const isHajenka = o.slug === 'hajenka';
+      // Cenová hladina = první řádek ceníku (cena za osobu a noc)
+      const priceRange = d.prices[0] ? `${plain(d.prices[0].price)} (${plain(d.prices[0].item).toLowerCase()})` : '';
+      const images = [objFull[i].main.src, ...objFull[i].photos.map((p) => p.src)].map(abs);
+      return {
+        '@type': 'LodgingBusiness',
+        '@id': abs(`/#${o.slug}`),
+        name: d.title,
+        description: d.tagline,
+        url: abs(`/#${o.slug}`),
+        image: images,
+        ...(phones[0] ? { telephone: phones[0].number } : {}),
+        ...(site.email ? { email: site.email } : {}),
+        address: postal(d.address || (isHajenka ? site.address : '') || ''),
+        ...(priceRange ? { priceRange } : {}),
+        petsAllowed: d.features.some((f) => /mazlíč|pes|psem/i.test(f)),
+        amenityFeature: d.features.map((f) => ({ '@type': 'LocationFeatureSpecification', name: plain(f), value: true })),
+        isPartOf: { '@id': abs('/#web') },
+      };
+    }),
+  ],
+};
 ---
 <Base title={home.title} description={home.description} home ogImage={og?.src}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
   <section class="hero" aria-labelledby="hero-title">
     {home.hero_image && (remote(home.hero_image)
       ? <img src={home.hero_image} alt={home.hero_alt} loading="eager" fetchpriority="high" />
@@ -68,6 +114,7 @@ const objFull = await Promise.all(objects.map(async (o) => ({ main: await big(o.
             <p class="tagline">{typo(o.data.tagline)}</p>
             <div class="prose"><o.Content /></div>
             <ul class="facts">
+              {o.data.address && <li><span>Adresa</span><span>{o.data.address}</span></li>}
               <li><span>Kapacita</span><span>{typo(o.data.capacity)}</span></li>
               {o.data.beds && <li><span>Pokoje</span><span>{typo(o.data.beds)}</span></li>}
             </ul>

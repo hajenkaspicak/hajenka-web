@@ -2,6 +2,7 @@
 title: Apartmán K Debrníku
 tagline: U řeky a u lesa přesto 3 minuty od centra Železné Rudy
 order: 2
+address: Ke Hřišti 35, 340 04 Železná Ruda
 capacity: až 5 osob
 beds: 1 ložnice, 1. patro apartmánového domu
 features:

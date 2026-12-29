@@ -136,6 +136,7 @@ collections:
       - { name: title, label: Název, widget: string }
       - { name: tagline, label: Krátká věta pod názvem, widget: string }
       - { name: order, label: Pořadí na webu, widget: number, value_type: int }
+      - { name: address, label: Adresa, widget: string, required: false, hint: "Ve tvaru Ulice 12, 340 04 Železná Ruda. Zobrazí se u ubytování a předá se vyhledávačům." }
       - { name: capacity, label: Kapacita, widget: string }
       - { name: beds, label: Pokoje a lůžka, widget: string, required: false }
       - { name: features, label: Vybavení a štítky, widget: list, field: { name: item, label: Položka, widget: string }, required: false }
