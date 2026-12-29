@@ -19,7 +19,7 @@ prices:
     price: 500 Kč
   - item: Cena za domácího mazlíčka (pes, kočka)
     price: 100 Kč
-price_note: Sezónní cena v období 25. prosince až 2. ledna je 600 Kč/osobu/noc.
+price_note: Sezónní cena v období od 25. prosince do 2. ledna je 600 Kč/osobu/noc.
 photo: ../../assets/uploads/hajenka.jpg
 photo_alt: Penzion Hájenka Špičák
 photos:
