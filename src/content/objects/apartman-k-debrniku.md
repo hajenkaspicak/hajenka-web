@@ -5,15 +5,16 @@ order: 2
 capacity: až 5 osob
 beds: 1 ložnice, 1. patro apartmánového domu
 features:
-  - mazlíčci vítáni
   - u řeky
   - u lesa
   - 3 minuty pěšky do centra
   - vybavená kuchyně
   - lednice
   - pračka
+  - wifi
   - TV
   - vyhrazené parkoviště za závorou
+  - mazlíčci vítáni
 prices:
   - item: Cena za osobu a noc
     price: od 500 Kč
