@@ -51,7 +51,7 @@ trips:
     link: ''
   - title: Šumavský Špičák
     distance: cca 1,5 km
-    text: Hora Špičák (1 202 m n. m.) se tyčí přímo nad Hájenkou a na jejím vrcholu stojí od roku 2014 dřevěná rozhledna vysoká 26,5 metru. Za jasného dne z ní uvidíte celou Šumavu, Bavorský les, a když máte štěstí, i Alpy. K areálu Ski&Bike Špičák to máte od nás jen [X minut pěšky], takže v zimě vyrazíte na sjezdovky skoro od dveří a v létě na trailové a cyklistické trasy. Lanovka vás vyveze až pod vrchol, takže na výhled se dostanete i bez dlouhého stoupání.
+    text: Hora Špičák (1 202 m n. m.) se tyčí přímo nad Hájenkou a na jejím vrcholu stojí od roku 2014 dřevěná rozhledna vysoká 26,5 metru. Za jasného dne z ní uvidíte celou Šumavu, Bavorský les, a když máte štěstí, i Alpy. K areálu Ski&Bike Špičák to máte od nás necelý kilometr, takže v zimě vyrazíte na sjezdovky skoro od dveří a v létě na trailové a cyklistické trasy. Lanovka vás vyveze až pod vrchol, takže na rozhlednu se dostanete i bez dlouhého stoupání.
     link: ''
 reviews_title: Co o nás píší hosté
 reviews:
