@@ -60,3 +60,5 @@ Parkování v létě přímo u penzionu. V zimě je zajištěna doprava sněžn�
 Stravování: v Hájence podáváme jen snídaně a vařit si na pokoji není možné. Obědy a večeře nabízí přilehlý hotel Karl na Špičáckém sedle a další restaurace v okolí.
 
 Mazlíčci jsou u nás vítáni.
+
+Více na stránkách [e-chalupy.cz](https://www.e-chalupy.cz/hajenka-spicak-ubytovani-penzion-o3709)
