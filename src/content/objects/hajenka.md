@@ -1,6 +1,6 @@
 ---
 title: Hájenka Špičák
-tagline: Dům na kraji lesa pro až 10 hostů, sjezdovka asi 80 m od dveří
+tagline: Ubytování na svahu hory Pancíř u lesa, stranou od rušných turistických cest
 order: 1
 capacity: až 10 osob
 beds: '3 pokoje: 2× čtyřlůžkový, 1× dvoulůžkový'
