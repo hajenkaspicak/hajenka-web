@@ -52,14 +52,12 @@ photos:
 address: Špičák 111, 340 04 Železná Ruda
 ---
 
-Penzion Hájenka Špičák se nachází na okraji malé vesničky Špičák. Leží přímo na okraji lesa a nejbližší sjezdovka je vzdálena po vrstevnici asi 80 m. Blízko Hájenky vedou cyklostezky a mnoho značených turistických tras, například k Čertovu jezeru jsou to 3 km a k Černému 4 km. V létě se 1 km vzdálený ski areál Špičák promění na bikepark. Penzion je vhodný pro ubytování rodin s dětmi až po malé firemní večírky. 
+Penzion Hájenka Špičák se nachází na okraji malé vesničky Špičák. Leží přímo na okraji lesa a nejbližší sjezdovka je vzdálena po vrstevnici asi 80 m. Blízko Hájenky vedou cyklostezky a mnoho značených turistických tras, například k Čertovu jezeru jsou to 3 km a k Černému 4 km. V létě se necelý kilometr vzdálený ski areál Špičák promění na bikepark. Penzion je vhodný pro ubytování rodin s dětmi i domácími mazlíčky. 
 
 Dům nabízí tři pokoje pro maximálně deset hostů, oplocený pozemek a venkovní krb zaručí klid a pohodu. 
 
 Parkování v létě přímo u penzionu. V zimě je zajištěna doprava sněžným skútrem od parkoviště ze Špičáckého sedla (cca 750 m). Autobusová zastávka Špičácké sedlo (cca 750 m).
 
 Stravování: v Hájence podáváme jen snídaně a vařit si na pokoji není možné. Obědy a večeře nabízí přilehlý hotel Karl na Špičáckém sedle a další restaurace v okolí.
-
-Mazlíčci jsou u nás vítáni.
 
 Více na stránkách [e-chalupy.cz](https://www.e-chalupy.cz/hajenka-spicak-ubytovani-penzion-o3709)
