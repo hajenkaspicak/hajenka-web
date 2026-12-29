@@ -2,7 +2,6 @@
 title: Hájenka Špičák
 tagline: Ubytování na svahu hory Pancíř, stranou od rušných turistických cest
 order: 1
-address: Špičák 111, 340 04 Železná Ruda
 capacity: až 10 osob
 beds: '3 pokoje: 2× čtyřlůžkový, 1× dvoulůžkový'
 features:
@@ -20,7 +19,7 @@ prices:
     price: 500 Kč
   - item: Cena za domácího mazlíčka (pes, kočka)
     price: 100 Kč
-price_note: Sezónní cena v období 25. prosince až 2. ledna je cena 600 Kč/osobu/noc.
+price_note: Sezónní cena v období 25. prosince až 2. ledna je 600 Kč/osobu/noc.
 photo: ../../assets/uploads/hajenka.jpg
 photo_alt: Penzion Hájenka Špičák
 photos:
@@ -50,6 +49,7 @@ photos:
     alt: zimní transfer k autu nebo na autobus...
   - image: ../../assets/uploads/na-posilnenou-kazdy-je-vitan--c675-7576-471565.jpg
     alt: na posilněnou
+address: Špičák 111, 340 04 Železná Ruda
 ---
 
 Penzion Hájenka Špičák se nachází na okraji malé vesničky Špičák. Leží přímo na okraji lesa a nejbližší sjezdovka je vzdálena po vrstevnici asi 80 m. Blízko Hájenky vedou cyklostezky a mnoho značených turistických tras, například k Čertovu jezeru jsou to 3 km a k Černému 4 km. V létě se 1 km vzdálený ski areál Špičák promění na bikepark. Penzion je vhodný pro ubytování rodin s dětmi až po malé firemní večírky. 
