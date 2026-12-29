@@ -2,7 +2,6 @@
 title: Apartmán K Debrníku
 tagline: U řeky a u lesa přesto 3 minuty od centra Železné Rudy
 order: 2
-address: Ke Hřišti 35, 340 04 Železná Ruda
 capacity: až 5 osob
 beds: 1 ložnice, 1. patro apartmánového domu
 features:
@@ -22,7 +21,7 @@ prices:
     price: od 500 Kč
   - item: Cena za domácího mazlíčka (pes, kočka)
     price: 100 Kč
-price_note: Sezónní cena v období 25. prosince až 2. ledna je cena 600 Kč/osobu/noc.
+price_note: Sezónní cena v období od 25. prosince do 2. ledna je 600 Kč/osobu/noc.
 photo: ../../assets/uploads/ap1.jpg
 photo_alt: Apartmán K Debrníku, Železná Ruda
 photos:
@@ -40,6 +39,7 @@ photos:
     alt: ložnice
   - image: ../../assets/uploads/apa2-06cb-4a23-578802.jpg
     alt: hřiště
+address: Ke Hřišti 35, 340 04 Železná Ruda
 ---
 
 Apartmán K Debrníku je v prvním patře apartmánového domu v Železné Rudě. Je u řeky, u lesa a zároveň jen 3 minuty pěšky od centra.
